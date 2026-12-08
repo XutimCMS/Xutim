@@ -66,7 +66,7 @@ class ForgotPasswordRequestAction
         }
 
         $email = (new TemplatedEmail())
-            ->from(new Address($this->siteContext->getSender(), 'Xutim'))
+            ->from(new Address($this->siteContext->getSender(), $this->siteContext->getSenderName()))
             ->to($user->getEmail())
             ->subject('Your password reset request')
             ->htmlTemplate('@XutimSecurity/security/reset_password/email.html.twig')

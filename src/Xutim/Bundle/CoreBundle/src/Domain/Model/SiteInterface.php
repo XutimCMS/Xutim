@@ -18,6 +18,7 @@ interface SiteInterface
         array $extendedContentLocales,
         string $theme,
         string $sender,
+        string $senderName,
         string $referenceLocale,
         int $untranslatedArticleAgeLimitDays,
         ?PageInterface $homepage,
@@ -41,6 +42,8 @@ interface SiteInterface
     public function getContentLocales(): array;
 
     public function getSender(): string;
+
+    public function getSenderName(): string;
 
     /**
      * @return array<string>

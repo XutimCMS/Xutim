@@ -123,6 +123,11 @@ class SiteContext
         return $this->getDefaultSite()->sender;
     }
 
+    public function getSenderName(): string
+    {
+        return $this->getDefaultSite()->senderName;
+    }
+
     /**
      * @return array<string>
      */

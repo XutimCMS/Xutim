@@ -16,6 +16,7 @@ final readonly class SiteDto
         public array $extendedContentLocales,
         public string $theme,
         public string $sender,
+        public string $senderName,
         public string $referenceLocale,
         public int $untranslatedArticleAgeLimitDays,
         public ?string $homepageId = null,

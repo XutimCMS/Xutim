@@ -95,6 +95,7 @@ final class AdminAlertServiceTest extends KernelTestCase
             $site->getContentLocales(),
             'default',
             $site->getSender(),
+            $site->getSenderName(),
             $site->getReferenceLocale(),
             $site->getUntranslatedArticleAgeLimitDays(),
             $site->getHomepage(),

@@ -41,6 +41,9 @@ class Site implements SiteInterface
     #[Column(type: 'string', length: 255, nullable: false, options: ['comment' => 'Site\'s sender\'s email address.'])]
     private string $sender;
 
+    #[Column(type: 'string', length: 255, nullable: false, options: ['default' => 'Xutim', 'comment' => 'Display name used in the sender of site emails.'])]
+    private string $senderName;
+
     #[Column(type: 'string', length: 10, nullable: false, options: ['comment' => 'Site\'s reference locale for translations.'])]
     private string $referenceLocale;
 
@@ -59,6 +62,7 @@ class Site implements SiteInterface
         $this->adminAlertEmails = [];
         $this->theme = 'default';
         $this->sender = 'website@example.com';
+        $this->senderName = 'Xutim';
         $this->referenceLocale = 'en';
         $this->untranslatedArticleAgeLimitDays = self::DEFAULT_UNTRANSLATED_ARTICLE_AGE_LIMIT_DAYS;
     }
@@ -73,6 +77,7 @@ class Site implements SiteInterface
         array $extendedContentLocales,
         string $theme,
         string $sender,
+        string $senderName,
         string $referenceLocale,
         int $untranslatedArticleAgeLimitDays,
         ?PageInterface $homepage,
@@ -84,6 +89,7 @@ class Site implements SiteInterface
         $this->extendedContentLocales = $extendedContentLocales;
         $this->theme = $theme;
         $this->sender = $sender;
+        $this->senderName = $senderName;
         $this->referenceLocale = $referenceLocale;
         $this->untranslatedArticleAgeLimitDays = $untranslatedArticleAgeLimitDays;
         $this->homepage = $homepage;
@@ -150,6 +156,11 @@ class Site implements SiteInterface
         return $this->sender;
     }
 
+    public function getSenderName(): string
+    {
+        return $this->senderName;
+    }
+
     /**
      * @return array<string>
      */
@@ -165,6 +176,7 @@ class Site implements SiteInterface
             $this->extendedContentLocales,
             $this->theme,
             $this->sender,
+            $this->senderName,
             $this->referenceLocale,
             $this->untranslatedArticleAgeLimitDays,
             $this->homepage?->getId()->toRfc4122(),

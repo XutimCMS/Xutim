@@ -18,6 +18,8 @@ use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Component\Validator\Constraints\All;
 use Symfony\Component\Validator\Constraints\Count;
 use Symfony\Component\Validator\Constraints\Email;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
 use Traversable;
 use Xutim\CoreBundle\Dto\SiteDto;
 use Xutim\CoreBundle\Entity\Site;
@@ -63,6 +65,10 @@ class SiteType extends AbstractType implements DataMapperInterface
             ])
             ->add('sender', TextType::class, [
                 'label' => new TranslatableMessage('mail sender', [], 'admin'),
+            ])
+            ->add('senderName', TextType::class, [
+                'label' => new TranslatableMessage('mail sender name', [], 'admin'),
+                'constraints' => [new NotBlank(), new Length(max: 255)],
             ])
             ->add('referenceLocale', LocaleType::class, [
                 'label' => new TranslatableMessage('reference language', [], 'admin'),
@@ -153,6 +159,7 @@ class SiteType extends AbstractType implements DataMapperInterface
         $forms['extendedLanguages']->setData($viewData->extendedContentLocales);
         $forms['theme']->setData($viewData->theme);
         $forms['sender']->setData($viewData->sender);
+        $forms['senderName']->setData($viewData->senderName);
         $forms['referenceLocale']->setData($viewData->referenceLocale);
         $forms['untranslatedArticleAgeLimitDays']->setData($viewData->untranslatedArticleAgeLimitDays);
         $forms['homepageId']->setData($viewData->homepageId);
@@ -171,6 +178,8 @@ class SiteType extends AbstractType implements DataMapperInterface
         $theme = $forms['theme']->getData();
         /** @var string $sender */
         $sender = $forms['sender']->getData();
+        /** @var string $senderName */
+        $senderName = $forms['senderName']->getData();
         /** @var string $referenceLocale */
         $referenceLocale = $forms['referenceLocale']->getData() ?? 'en';
 
@@ -186,6 +195,7 @@ class SiteType extends AbstractType implements DataMapperInterface
             $extendedLanguages,
             $theme,
             $sender,
+            $senderName,
             $referenceLocale,
             $untranslatedArticleAgeLimitDays,
             $homepageId,
