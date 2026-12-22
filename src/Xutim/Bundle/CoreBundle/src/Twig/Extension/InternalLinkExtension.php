@@ -7,7 +7,7 @@ namespace Xutim\CoreBundle\Twig\Extension;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Uid\UuidV4;
+use Symfony\Component\Uid\Uuid;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 use Xutim\CoreBundle\Repository\ArticleRepository;
@@ -46,6 +46,10 @@ class InternalLinkExtension extends AbstractExtension
 
         $crawler->filter('span[data-internal-link-id][data-internal-link-type]')->each(function (Crawler $node) use ($locale, $pageRepo, $articleRepo, $tagRepo, $resolver, $requestLocale) {
             $id = $node->attr('data-internal-link-id');
+            if ($id === null || !Uuid::isValid($id)) {
+                return;
+            }
+
             $type = $node->attr('data-internal-link-type');
             $text = $node->text();
 
@@ -87,7 +91,7 @@ class InternalLinkExtension extends AbstractExtension
             }
 
             if ($type === 'file') {
-                $media = $this->mediaRepo->findById(new UuidV4($id));
+                $media = $this->mediaRepo->findById(Uuid::fromString($id));
                 if ($media !== null) {
                     $href = $this->router->generate('file_show', ['id' => $media->id(), 'extension' => $media->originalExt()]);
                 }
